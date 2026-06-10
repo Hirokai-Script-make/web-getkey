@@ -3,178 +3,163 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Nhận Key Miễn Phí</title>
+<title>Lấy Link Key</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;background:#f0f2f5;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:20px}
 .card{background:#fff;border-radius:20px;overflow:hidden;width:100%;max-width:420px;box-shadow:0 8px 32px rgba(0,0,0,.12)}
 
+/* Header */
 .card-header{background:linear-gradient(135deg,#27ae60,#2ecc71);padding:36px 24px 32px;text-align:center;color:#fff}
-.header-icon{margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.header-icon{margin:0 auto 14px;display:flex;align-items:center;justify-content:center;animation:sway 2.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 .card-header h1{font-size:22px;font-weight:700;margin-bottom:6px}
 .card-header p{font-size:14px;opacity:.88;line-height:1.5}
 
-/* ── SCREEN 1: Gift ── */
-#screen1{padding:40px 24px 48px;text-align:center;display:block}
-.gift-wrap{display:inline-block;cursor:pointer;user-select:none;position:relative;margin-bottom:24px}
-.gift-box{width:130px;height:130px;margin:0 auto;position:relative;animation:float 2.5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.box-bottom{width:130px;height:84px;background:linear-gradient(135deg,#5b4fcf,#7b6ff0);border-radius:0 0 14px 14px;position:absolute;bottom:0}
-.box-top{width:130px;height:46px;background:linear-gradient(135deg,#ff6b6b,#ffa94d);border-radius:14px 14px 0 0;position:absolute;top:0;transition:transform .4s ease,opacity .4s ease}
-.ribbon-v{width:16px;height:130px;background:rgba(255,255,255,.3);position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:2}
-.ribbon-h{width:130px;height:16px;background:rgba(255,255,255,.3);position:absolute;top:15px;left:0;z-index:2}
-.bow{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:2px;align-items:center}
-.bow-left,.bow-right{width:24px;height:18px;background:#e74c3c;border-radius:50% 0 50% 0;animation:bowPulse 1.5s ease-in-out infinite alternate}
-.bow-right{border-radius:0 50% 0 50%}
-.bow-center{width:13px;height:13px;background:#c0392b;border-radius:50%}
-@keyframes bowPulse{from{transform:scale(1)}to{transform:scale(1.12)}}
-.gift-wrap .sparkle{position:absolute;top:-8px;right:-8px;animation:sparkle 1.8s ease-in-out infinite}
-@keyframes sparkle{0%,100%{opacity:0;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+/* Screen 1 */
+#screen1{padding:36px 24px 40px;text-align:center}
+.btn-getkey{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;border:none;border-radius:14px;padding:16px 0;font-size:16px;font-weight:700;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(39,174,96,.4);transition:transform .15s,opacity .15s}
+.btn-getkey:hover{opacity:.92}
+.btn-getkey:active{transform:scale(.97)}
 
-.gift-wrap.opening .box-top{transform:translateY(-28px) rotate(-12deg);opacity:0}
-.screen1-text h2{font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:6px}
-.screen1-text p{font-size:13px;color:#888}
+/* Screen 2 */
+#screen2{padding:24px;display:none}
 
-/* Confetti */
-.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:100}
-.particle{position:absolute;border-radius:50%;animation:fall 1s ease-out forwards}
-@keyframes fall{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(280px) scale(.3)}}
+.section-label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:14px}
+.label-dot{width:26px;height:26px;background:linear-gradient(135deg,#27ae60,#2ecc71);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 
-/* ── SCREEN 2: Key ── */
-#screen2{padding:28px 24px 32px;display:none}
-.success-circle{width:62px;height:62px;background:#eafaf1;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;animation:popIn .45s ease}
-@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
-#screen2 h2{text-align:center;font-size:18px;font-weight:700;color:#1a1a1a;margin-bottom:18px}
+.link-box{background:#f4f5f7;border:1.5px solid #e2e6ea;border-radius:12px;padding:13px 16px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.link-box input{flex:1;border:none;background:transparent;font-size:13px;font-family:'Courier New',monospace;color:#333;outline:none}
+.copy-icon-btn{background:none;border:none;cursor:pointer;color:#aaa;display:flex;align-items:center;padding:4px;border-radius:6px;transition:color .2s,background .2s;flex-shrink:0}
+.copy-icon-btn:hover{color:#27ae60;background:#eafaf1}
 
-.key-box{background:#f4f5f7;border-radius:12px;padding:14px 16px;margin-bottom:14px}
-.key-label{font-size:11px;font-weight:700;color:#999;letter-spacing:1px;margin-bottom:8px}
-.key-row{display:flex;align-items:center;gap:8px}
-.key-row input{flex:1;border:none;background:transparent;font-size:13px;font-family:'Courier New',monospace;color:#1a1a1a;outline:none}
-.copy-btn-icon{background:none;border:none;cursor:pointer;color:#aaa;display:flex;align-items:center;padding:4px;border-radius:6px;transition:color .2s,background .2s}
-.copy-btn-icon:hover{color:#27ae60;background:#eafaf1}
-
-.btn-row{display:flex;gap:10px;margin-bottom:18px}
-.btn{flex:1;padding:13px 8px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;border:none;transition:transform .15s,opacity .15s}
+.btn-row{display:flex;gap:12px;margin-bottom:18px}
+.btn{flex:1;padding:14px 8px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;border:none;transition:transform .15s,opacity .15s}
 .btn:active{transform:scale(.97)}
 .btn-outline{background:#fff;color:#27ae60;border:2px solid #27ae60}
 .btn-outline:hover{background:#eafaf1}
 .btn-solid{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;box-shadow:0 4px 14px rgba(39,174,96,.3)}
 .btn-solid:hover{opacity:.9}
 
-.divider{height:1px;background:#eef0f3;margin-bottom:14px}
-.meta{font-size:13px;color:#555;line-height:2}
-.meta .mrow{display:flex;align-items:center;justify-content:space-between}
-.meta strong{color:#1a1a1a}
-.meta .info-green{color:#27ae60;font-weight:600}
-.expire-wrap{margin-top:8px}
-.expire-label{font-size:12px;color:#aaa;margin-bottom:4px}
-.bar-bg{background:#e2e6ea;border-radius:20px;height:6px;overflow:hidden}
-.bar-fill{background:linear-gradient(90deg,#27ae60,#2ecc71);height:6px;border-radius:20px;transition:width 1s linear}
+.divider{height:1px;background:#eef0f3;margin-bottom:16px}
 
+.meta{font-size:13px;color:#555;line-height:2}
+.meta .mrow{display:flex;align-items:center;gap:6px}
+.meta strong{color:#1a1a1a}
+.badge{display:inline-block;background:#eafaf1;color:#27ae60;font-size:12px;font-weight:600;padding:2px 10px;border-radius:20px;margin-left:4px}
+
+.gen-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px;background:#f8f9fa;border:1.5px dashed #c0c6cd;border-radius:12px;font-size:13px;color:#555;cursor:pointer;font-weight:600;transition:background .2s,border-color .2s,color .2s}
+.gen-btn:hover{background:#eafaf1;border-color:#27ae60;color:#27ae60}
+
+/* Loading */
+.loading{text-align:center;padding:30px 0;color:#27ae60;font-size:14px;font-weight:600}
+.spinner{width:36px;height:36px;border:3px solid #e0f7ec;border-top-color:#27ae60;border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Toast */
 .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a2e;color:#fff;padding:11px 22px;border-radius:30px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;white-space:nowrap;z-index:999}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 <div class="card">
+
+  <!-- Header -->
   <div class="card-header">
     <div class="header-icon">
-      <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
-        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="3.27 6.96 12 12.01 20.73 6.96" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="12" y1="22.08" x2="12" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <h1>Nhận Key Miễn Phí</h1>
-    <p>Nhận key của bạn một cách nhanh chóng và dễ dàng</p>
+    <h1>Lấy Link Key</h1>
+    <p>Nhận link key của bạn một cách nhanh chóng</p>
   </div>
 
-  <!-- Screen 1: Gift -->
+  <!-- Screen 1: Nút bấm -->
   <div id="screen1">
-    <div class="gift-wrap" id="giftWrap" onclick="openGift()">
-      <div class="gift-box">
-        <div class="box-bottom"></div>
-        <div class="box-top">
-          <div class="ribbon-h"></div>
-        </div>
-        <div class="ribbon-v"></div>
-        <div class="bow">
-          <div class="bow-left"></div>
-          <div class="bow-center"></div>
-          <div class="bow-right"></div>
-        </div>
-      </div>
-      <svg class="sparkle" width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" fill="#f1c40f"/>
+    <button class="btn-getkey" onclick="getLinkKey()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-    </div>
-    <div class="screen1-text">
-      <h2>Bấm vào hộp quà để nhận Key!</h2>
-      <p>Key miễn phí đang chờ bạn</p>
-    </div>
+      Lấy Link Key
+    </button>
   </div>
 
-  <!-- Screen 2: Key -->
+  <!-- Screen 2: Kết quả -->
   <div id="screen2">
-    <div class="success-circle">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="10" fill="#27ae60"/>
-        <polyline points="8 12 11 15 16 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+    <div id="loadingState" class="loading">
+      <div class="spinner"></div>
+      Đang tạo link key...
     </div>
-    <h2>Key Của Bạn</h2>
 
-    <div class="key-box">
-      <div class="key-label">KEY</div>
-      <div class="key-row">
-        <input type="text" id="keyDisplay" readonly/>
-        <button class="copy-btn-icon" onclick="copyKey()">
+    <div id="resultState" style="display:none">
+      <div class="section-label">
+        <div class="label-dot">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        Link Key Của Bạn
+      </div>
+
+      <div class="link-box">
+        <input type="text" id="linkDisplay" readonly/>
+        <button class="copy-icon-btn" onclick="copyLink()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
             <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
       </div>
-    </div>
 
-    <div class="btn-row">
-      <button class="btn btn-outline" onclick="copyKey()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Sao Chép Key
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="openLink()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="15 3 21 3 21 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="10" y1="14" x2="21" y2="3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          Mở Link
+        </button>
+        <button class="btn btn-solid" onclick="copyLink()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <rect x="9" y="9" width="13" height="13" rx="2" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Sao Chép Link
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="meta">
+        <div class="mrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#888" stroke-width="2"/><line x1="12" y1="8" x2="12" y2="12" stroke="#888" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="16" x2="12.01" y2="16" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg>
+          Địa chỉ IP của bạn: <strong id="ipDisplay">...</strong>
+        </div>
+        <div>Link này sẽ tồn tại trong vòng <strong>24 giờ</strong></div>
+        <div>Web nhận: <strong>vuotnhanh</strong><span class="badge">Active</span></div>
+      </div>
+
+      <button class="gen-btn" onclick="genNew()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+          <polyline points="23 4 23 10 17 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="1 20 1 14 7 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Tạo Link Mới
       </button>
-      <button class="btn btn-solid" onclick="copyLinkKey()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Sao Chép Link Key
-      </button>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="meta">
-      <div class="mrow">
-        <span><svg style="vertical-align:middle;margin-right:4px" width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#888" stroke-width="2"/><line x1="12" y1="8" x2="12" y2="12" stroke="#888" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="16" x2="12.01" y2="16" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg>Địa chỉ IP của bạn</span>
-        <strong id="ipDisplay">...</strong>
-      </div>
-      <div class="mrow">
-        <span><svg style="vertical-align:middle;margin-right:4px" width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#888" stroke-width="2"/><polyline points="12 6 12 12 16 14" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Link Key tồn tại trong 24 giờ</span>
-      </div>
-      <div class="mrow">
-        <span><svg style="vertical-align:middle;margin-right:4px" width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#27ae60" stroke-width="2"/><polyline points="9 12 11 14 15 10" stroke="#27ae60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Thông báo:</span>
-        <span class="info-green">Done ✓</span>
-      </div>
-      <div class="expire-wrap">
-        <div class="expire-label" id="expireLabel">Còn lại: đang tính...</div>
-        <div class="bar-bg"><div class="bar-fill" id="barFill" style="width:100%"></div></div>
-      </div>
     </div>
   </div>
-</div>
 
-<div class="particles" id="particles"></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
-const STORE='ppkey_v2';
+const STORE='pplink_v2';
 const sc='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 
 function getDeviceId(){
@@ -182,80 +167,57 @@ function getDeviceId(){
   let h=0;for(let i=0;i<raw.length;i++){h=((h<<5)-h)+raw.charCodeAt(i);h|=0;}
   return Math.abs(h).toString(36);
 }
-
 function getTodayStr(){const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;}
-
-function genKey(seed,date){
-  let str=seed+date,h=5381;
+function genSlug(seed,date,extra=''){
+  let str=seed+date+extra,h=5381;
   for(let i=0;i<str.length;i++){h=((h<<5)+h)^str.charCodeAt(i);h>>>=0;}
-  let s='';
-  for(let i=0;i<8;i++){s+=sc[h%sc.length];h=Math.floor(h/sc.length)+13;}
-  return'Nova-1d-'+s;
+  let s='';for(let i=0;i<4;i++){s+=sc[h%sc.length];h=Math.floor(h/sc.length)+13;}
+  return s;
 }
-
-function loadOrCreate(){
+function loadOrCreate(forceNew=false){
   const d=getDeviceId(),t=getTodayStr();
   let s=null;try{s=JSON.parse(localStorage.getItem(STORE));}catch(e){}
-  if(s&&s.date===t&&s.deviceId===d&&Date.now()<s.expiry)return s;
-  const key=genKey(d,t);
-  const data={key,date:t,deviceId:d,createdAt:Date.now(),expiry:Date.now()+86400000};
+  if(!forceNew&&s&&s.date===t&&s.deviceId===d&&Date.now()<s.expiry)return s;
+  const slug=genSlug(d,t,forceNew?Date.now().toString():'');
+  const data={slug,date:t,deviceId:d,createdAt:Date.now(),expiry:Date.now()+86400000};
   try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){}
   return data;
 }
 
 let keyData=null;
 
-function updateBar(){
-  if(!keyData)return;
-  const rem=Math.max(0,keyData.expiry-Date.now());
-  document.getElementById('barFill').style.width=(rem/86400000*100)+'%';
-  const h=Math.floor(rem/3600000),m=Math.floor((rem%3600000)/60000);
-  document.getElementById('expireLabel').textContent=`Còn lại: ${h} giờ ${m} phút`;
-}
-
 async function fetchIP(){
   try{const r=await fetch('https://api.ipify.org?format=json');const d=await r.json();document.getElementById('ipDisplay').textContent=d.ip;}
   catch{document.getElementById('ipDisplay').textContent='N/A';}
 }
 
-function spawnParticles(){
-  const c=document.getElementById('particles');
-  const colors=['#27ae60','#2ecc71','#f1c40f','#e74c3c','#3498db','#9b59b6','#ff6b6b'];
-  for(let i=0;i<60;i++){
-    setTimeout(()=>{
-      const p=document.createElement('div');p.className='particle';
-      p.style.cssText=`left:${Math.random()*100}%;top:${15+Math.random()*35}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${6+Math.random()*10}px;height:${6+Math.random()*10}px;border-radius:${Math.random()>.5?'50%':'3px'};animation-duration:${.8+Math.random()*.8}s;animation-delay:${Math.random()*.3}s;`;
-      c.appendChild(p);setTimeout(()=>p.remove(),1600);
-    },i*20);
-  }
+function showResult(){
+  document.getElementById('loadingState').style.display='none';
+  document.getElementById('resultState').style.display='block';
+  document.getElementById('linkDisplay').value=`https://vuotnhanh.com/${keyData.slug}`;
+  fetchIP();
 }
 
-function openGift(){
-  const w=document.getElementById('giftWrap');
-  if(w.classList.contains('opening'))return;
-  w.classList.add('opening');
-  spawnParticles();
-  setTimeout(()=>{
-    document.getElementById('screen1').style.display='none';
-    document.getElementById('screen2').style.display='block';
-    keyData=loadOrCreate();
-    document.getElementById('keyDisplay').value=keyData.key;
-    fetchIP();updateBar();setInterval(updateBar,60000);
-  },700);
+function getLinkKey(){
+  document.getElementById('screen1').style.display='none';
+  document.getElementById('screen2').style.display='block';
+  keyData=loadOrCreate();
+  setTimeout(showResult,900);
 }
 
-function copyKey(){
-  const v=keyData.key;
-  navigator.clipboard?navigator.clipboard.writeText(v).then(()=>showToast('✅ Đã sao chép Key!')):(_cp(v),showToast('✅ Đã sao chép Key!'));
+function genNew(){
+  document.getElementById('resultState').style.display='none';
+  document.getElementById('loadingState').style.display='block';
+  keyData=loadOrCreate(true);
+  setTimeout(showResult,900);
 }
 
-function copyLinkKey(){
-  const v=`https://vuotnhanh.com/${keyData.key}`;
-  navigator.clipboard?navigator.clipboard.writeText(v).then(()=>showToast('✅ Đã sao chép Link Key!')):(_cp(v),showToast('✅ Đã sao chép Link Key!'));
+function copyLink(){
+  const v=document.getElementById('linkDisplay').value;
+  navigator.clipboard?navigator.clipboard.writeText(v).then(()=>showToast('✅ Đã sao chép link!')):(_cp(v),showToast('✅ Đã sao chép link!'));
 }
-
+function openLink(){window.open(document.getElementById('linkDisplay').value,'_blank');}
 function _cp(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);}
-
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
 
 window.addEventListener('DOMContentLoaded',()=>{
@@ -265,8 +227,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     keyData=s;
     document.getElementById('screen1').style.display='none';
     document.getElementById('screen2').style.display='block';
-    document.getElementById('keyDisplay').value=keyData.key;
-    fetchIP();updateBar();setInterval(updateBar,60000);
+    showResult();
   }
 });
 </script>
